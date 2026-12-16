@@ -1,31 +1,31 @@
 const assert = require('node:assert/strict');
 const { When, Then } = require('@cucumber/cucumber');
 
-When('envio uma requisição {string} para {string}', async function (method, path) {
-  this.response = await this.api.fetch(path, { method });
-  this.responseBody = await this.response.json();
+When('invio una richiesta {string} a {string}', async function (metodo, percorso) {
+  this.risposta = await this.api.fetch(percorso, { method: metodo });
+  this.corpoRisposta = await this.risposta.json();
 });
 
-When('envio uma requisição {string} para {string} com o corpo:', async function (method, path, body) {
-  this.response = await this.api.fetch(path, {
-    method,
-    data: JSON.parse(body)
+When('invio una richiesta {string} a {string} con il corpo:', async function (metodo, percorso, corpo) {
+  this.risposta = await this.api.fetch(percorso, {
+    method: metodo,
+    data: JSON.parse(corpo)
   });
-  this.responseBody = await this.response.json();
+  this.corpoRisposta = await this.risposta.json();
 });
 
-Then('o status da resposta deve ser {int}', function (expectedStatus) {
-  assert.equal(this.response.status(), expectedStatus);
+Then('lo stato della risposta deve essere {int}', function (statoAtteso) {
+  assert.equal(this.risposta.status(), statoAtteso);
 });
 
-Then('o campo {string} do JSON deve ser {int}', function (field, expectedValue) {
-  assert.equal(this.responseBody[field], expectedValue);
+Then('il campo {string} del JSON deve essere {int}', function (campo, valoreAtteso) {
+  assert.equal(this.corpoRisposta[campo], valoreAtteso);
 });
 
-Then('o campo {string} do JSON deve ser {string}', function (field, expectedValue) {
-  assert.equal(this.responseBody[field], expectedValue);
+Then('il campo {string} del JSON deve essere {string}', function (campo, valoreAtteso) {
+  assert.equal(this.corpoRisposta[campo], valoreAtteso);
 });
 
-Then('o campo {string} do JSON não deve estar vazio', function (field) {
-  assert.ok(this.responseBody[field], `Esperava que o campo "${field}" estivesse preenchido`);
+Then('il campo {string} del JSON non deve essere vuoto', function (campo) {
+  assert.ok(this.corpoRisposta[campo], `Il campo "${campo}" dovrebbe essere valorizzato`);
 });

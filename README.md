@@ -1,56 +1,56 @@
-# Framework modelo: Playwright + Cucumber
+# Framework modello: Playwright + Cucumber
 
-Template para testes automatizados de API usando `APIRequestContext` do Playwright e cenários em Gherkin com Cucumber.
+Modello per test automatizzati delle API che usa `APIRequestContext` di Playwright e scenari Gherkin con Cucumber.
 
-## Requisitos
+## Requisiti
 
-- Node.js 20 ou superior
+- Node.js 20 o versione successiva
 - npm
 
-## Instalação
+## Installazione
 
 ```bash
 npm install
 ```
 
-Copie `.env.example` para `.env` e ajuste a URL e o timeout conforme o ambiente:
+Copia `.env.example` in `.env` e configura l'URL e il timeout in base all'ambiente:
 
 ```env
 API_BASE_URL=https://jsonplaceholder.typicode.com
 API_TIMEOUT_MS=10000
 ```
 
-## Executar
+## Esecuzione
 
 ```bash
 npm test
 ```
 
-Executar apenas os cenários de exemplo:
+Esegui solo gli scenari di esempio:
 
 ```bash
-npm run test:smoke
+npm run test:fumo
 ```
 
-Gerar relatório JSON em `reports/cucumber-report.json`:
+Genera il report JSON in `reports/cucumber-report.json`:
 
 ```bash
-npm run test:report
+npm run test:rapporto
 ```
 
-## Estrutura
+## Struttura
 
 ```text
 features/
-  posts.feature                 # Cenários legíveis em Gherkin
-  step-definitions/api.steps.js  # Steps e validações
-  support/hooks.js               # Contexto Playwright por cenário
-  support/world.js               # Estado isolado por cenário
-reports/                         # Relatórios de execução
+  posts.feature                 # Scenari leggibili in Gherkin
+  step-definitions/api.steps.js  # Step e validazioni
+  support/hooks.js               # Contesto Playwright per scenario
+  support/world.js               # Stato isolato per scenario
+reports/                         # Report di esecuzione
 ```
 
-## Criar cenários
+## Creare scenari
 
-Adicione arquivos `.feature` em `features/` e implemente os steps em `features/step-definitions/`. Cada cenário recebe um novo contexto HTTP, descartado automaticamente ao final. O contexto já envia e aceita JSON; configure autenticação ou headers adicionais em `features/support/hooks.js`.
+Aggiungi file `.feature` in `features/` e implementa gli step in `features/step-definitions/`. Ogni scenario riceve un nuovo contesto HTTP, eliminato automaticamente al termine. Il contesto invia e accetta già JSON; configura autenticazione o header aggiuntivi in `features/support/hooks.js`.
 
-Os exemplos usam JSONPlaceholder: o POST simula a criação e retorna `201`, mas não persiste dados.
+Gli esempi usano JSONPlaceholder: il POST simula la creazione e restituisce `201`, ma non persiste i dati.

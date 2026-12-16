@@ -1,23 +1,23 @@
-# language: pt
-Funcionalidade: API de posts
-  Como pessoa desenvolvedora
-  Quero validar os endpoints de posts
-  Para garantir que a API responde conforme esperado
+# language: it
+Funzionalità: API dei post
+  Come sviluppatrice o sviluppatore
+  Voglio verificare gli endpoint dei post
+  Affinché l'API risponda come previsto
 
-  Cenário: Consultar um post existente
-    Quando envio uma requisição "GET" para "/posts/1"
-    Então o status da resposta deve ser 200
-    E o campo "id" do JSON deve ser 1
-    E o campo "title" do JSON não deve estar vazio
+  Scenario: Consultare un post esistente
+    Quando invio una richiesta "GET" a "/posts/1"
+    Allora lo stato della risposta deve essere 200
+    E il campo "id" del JSON deve essere 1
+    E il campo "title" del JSON non deve essere vuoto
 
-  Cenário: Criar um post
-    Quando envio uma requisição "POST" para "/posts" com o corpo:
+  Scenario: Creare un post
+    Quando invio una richiesta "POST" a "/posts" con il corpo:
       """
       {
-        "title": "Post de teste",
-        "body": "Criado pelo framework de testes",
+        "title": "Post di prova",
+        "body": "Creato dal framework di test",
         "userId": 1
       }
       """
-    Então o status da resposta deve ser 201
-    E o campo "title" do JSON deve ser "Post de teste"
+    Allora lo stato della risposta deve essere 201
+    E il campo "title" del JSON deve essere "Post di prova"

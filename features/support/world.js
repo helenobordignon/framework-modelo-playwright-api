@@ -1,10 +1,10 @@
 const { World, setWorldConstructor } = require('@cucumber/cucumber');
 
-class ApiWorld extends World {
-  response;
-  responseBody;
+class MondoApi extends World {
+  risposta;
+  corpoRisposta;
 }
 
-setWorldConstructor(ApiWorld);
+setWorldConstructor(MondoApi);
 
-module.exports = { ApiWorld };
+module.exports = { MondoApi };

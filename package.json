@@ -1,13 +1,13 @@
 {
-  "name": "framework-modelo-playwright-api",
+  "name": "framework-modello-playwright-api",
   "version": "1.0.0",
   "private": true,
-  "description": "Framework modelo de testes automatizados de API com Playwright e Cucumber/Gherkin.",
+  "description": "Framework modello di test automatizzati delle API con Playwright e Cucumber/Gherkin.",
   "type": "commonjs",
   "scripts": {
     "test": "cucumber-js",
-    "test:smoke": "cucumber-js features/posts.feature",
-    "test:report": "cucumber-js --format progress --format json:reports/cucumber-report.json"
+    "test:fumo": "cucumber-js features/posts.feature",
+    "test:rapporto": "cucumber-js --format progress --format json:reports/cucumber-report.json"
   },
   "engines": {
     "node": ">=20"
