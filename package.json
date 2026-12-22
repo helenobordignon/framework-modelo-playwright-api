@@ -1,6 +1,6 @@
 {
   "name": "framework-modello-playwright-api",
-  "version": "1.0.0",
+  "version": "1.0.0-rc.1",
   "private": true,
   "description": "Framework modello di test automatizzati delle API con Playwright e Cucumber/Gherkin.",
   "type": "commonjs",
